@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Speak Proficiently — Express ideas clearly, accurately, and naturally</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090f;
+  --surface: rgba(255,255,255,0.04);
+  --surface-hover: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.08);
+  --border-bright: rgba(255,255,255,0.18);
+  --text: #e8eaf0;
+  --text-dim: #8892a4;
+  --text-dimmer: #4a5568;
+  --accent1: #c8892a; /* amber — Emerging Speaker */
+  --accent2: #c8a84a; /* warm gold — Developing Speaker */
+  --accent3: #9ec46e; /* yellow-green — Confident Speaker */
+  --accent4: #6eb8a4; /* teal — Proficient Speaker */
+  --accent5: #8a78c8; /* periwinkle — Fluent Communicator */
+  --glow1: rgba(200,137,42,0.15);
+  --glow2: rgba(200,168,74,0.15);
+  --glow3: rgba(158,196,110,0.15);
+  --glow4: rgba(110,184,164,0.15);
+  --glow5: rgba(138,120,200,0.15);
+  --sc: var(--accent1);
+  --sg: var(--glow1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+#canvas-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.1rem 2rem;
+  background: rgba(7,9,15,0.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-brand { font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.15em; color: var(--accent1); text-transform: uppercase; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--text-dim); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.25rem; cursor: pointer; }
+
+/* ── STAGE SWITCHER ── */
+.stage-switcher {
+  position: fixed; top: 56px; left: 0; right: 0; z-index: 90;
+  background: rgba(7,9,15,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 1.5rem;
+}
+.stage-switcher::-webkit-scrollbar { display: none; }
+.stage-btn {
+  flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0.6rem 1.4rem; gap: 0.15rem;
+  border: none; background: transparent; cursor: pointer;
+  border-bottom: 2px solid transparent; color: var(--text-dimmer);
+  transition: all 0.22s; min-width: 120px;
+}
+.stage-btn:hover { color: var(--text-dim); }
+.stage-btn .sn { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.stage-btn .st { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 600; line-height: 1.1; font-style: italic; }
+.stage-btn .sg { font-family: 'DM Mono', monospace; font-size: 0.54rem; letter-spacing: 0.08em; color: var(--text-dimmer); }
+.stage-btn[data-s="1"].active { color: var(--accent1); border-bottom-color: var(--accent1); }
+.stage-btn[data-s="2"].active { color: var(--accent2); border-bottom-color: var(--accent2); }
+.stage-btn[data-s="3"].active { color: var(--accent3); border-bottom-color: var(--accent3); }
+.stage-btn[data-s="4"].active { color: var(--accent4); border-bottom-color: var(--accent4); }
+.stage-btn[data-s="5"].active { color: var(--accent5); border-bottom-color: var(--accent5); }
+
+/* ── LAYOUT ── */
+.container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+section { padding: 5.5rem 0; position: relative; z-index: 1; }
+
+/* ── HERO ── */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 9rem 0 4rem; }
+.hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent1); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.25rem; max-width: 16ch; opacity: 0; animation: fadeUp 0.9s ease 0.35s forwards; }
+.hero h1 em { font-style: italic; color: var(--accent1); }
+.hero-subtitle { font-size: 1.05rem; color: var(--text-dim); max-width: 50ch; margin-bottom: 2rem; font-weight: 300; opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s ease 0.65s forwards; margin-bottom: 2.5rem; }
+.principle-box { opacity: 0; animation: fadeUp 0.9s ease 0.8s forwards; background: rgba(255,255,255,0.03); border: 1px solid var(--accent1); border-radius: 6px; padding: 1.5rem 1.75rem; max-width: 560px; }
+.principle-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent1); margin-bottom: 0.65rem; }
+.principle-quote { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; line-height: 1.65; color: var(--text); }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 3px; font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.1em; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; }
+.btn-primary { background: var(--accent1); color: var(--bg); font-weight: 500; }
+.btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border-bright); }
+.btn-ghost:hover { color: var(--text); border-color: var(--accent2); }
+
+/* ── SECTION HEADERS ── */
+.section-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent1); margin-bottom: 0.75rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; }
+.section-intro { color: var(--text-dim); max-width: 58ch; font-size: 0.95rem; font-weight: 300; margin-bottom: 3rem; }
+
+/* ── ASCENT SPINE ── */
+.ascent-wrapper { display: grid; grid-template-columns: 60px 1fr; gap: 0 2rem; max-width: 900px; }
+.ascent-spine { display: flex; flex-direction: column; align-items: center; }
+.spine-line { width: 1px; flex: 1; min-height: 2rem; }
+.spine-line-1 { background: linear-gradient(to bottom, transparent, var(--accent1)); }
+.spine-line-2 { background: linear-gradient(to bottom, var(--accent1), var(--accent2)); }
+.spine-line-3 { background: linear-gradient(to bottom, var(--accent2), var(--accent3)); }
+.spine-line-4 { background: linear-gradient(to bottom, var(--accent3), var(--accent4)); }
+.spine-line-5 { background: linear-gradient(to bottom, var(--accent4), var(--accent5)); }
+.spine-line-end { background: linear-gradient(to bottom, var(--accent5), transparent); }
+.spine-node { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; background: var(--bg); flex-shrink: 0; transition: all 0.3s; cursor: pointer; }
+.spine-node.lit { box-shadow: 0 0 12px; }
+.s1c { --sc: var(--accent1); --sg: var(--glow1); }
+.s2c { --sc: var(--accent2); --sg: var(--glow2); }
+.s3c { --sc: var(--accent3); --sg: var(--glow3); }
+.s4c { --sc: var(--accent4); --sg: var(--glow4); }
+.s5c { --sc: var(--accent5); --sg: var(--glow5); }
+.spine-node { border-color: var(--sc); }
+.spine-node.lit { background: var(--sc); box-shadow: 0 0 12px var(--sc); }
+
+/* ── STAGE CARDS ── */
+.stage-item { margin-bottom: 3rem; }
+.stage-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2rem 2.25rem; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+.stage-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--sc); opacity: 0; transition: opacity 0.3s; }
+.stage-card:hover { background: var(--surface-hover); border-color: var(--border-bright); transform: translateX(4px); }
+.stage-card.active { border-color: var(--border-bright); transform: translateX(4px); box-shadow: 0 0 30px var(--sg); }
+.stage-card.active::before { opacity: 1; }
+.stage-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+.stage-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; color: var(--text-dimmer); text-transform: uppercase; }
+.stage-badge { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; padding: 0.2rem 0.65rem; border-radius: 2px; text-transform: uppercase; background: var(--sg); color: var(--sc); border: 1px solid var(--sc); }
+.stage-title-el { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--sc); }
+.stage-meta { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--text-dimmer); margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+.stage-desc { color: var(--text-dim); font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.85rem; }
+.stage-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.skill-tag { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; padding: 0.18rem 0.55rem; border-radius: 2px; border: 1px solid var(--border); color: var(--text-dimmer); text-transform: uppercase; }
+.stage-expand { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.stage-card.active .stage-expand { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+.expand-item { background: rgba(255,255,255,0.03); border-radius: 4px; padding: 1rem; border: 1px solid var(--border); }
+.expand-item h4 { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dimmer); margin-bottom: 0.45rem; }
+.expand-item p { font-size: 0.84rem; color: var(--text-dim); line-height: 1.5; }
+
+/* ── SKILLS ── */
+.skills-section { background: rgba(255,255,255,0.012); }
+.skills-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.5rem; }
+.tab-btn { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.45rem 1rem; border-radius: 3px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; transition: all 0.2s; }
+.tab-btn:hover { border-color: var(--accent1); color: var(--text); }
+.tab-btn.active { background: var(--accent1); color: var(--bg); border-color: var(--accent1); font-weight: 500; }
+.skill-panel { display: none; }
+.skill-panel.active { display: block; }
+.skill-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.25rem; }
+.skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; transition: all 0.2s; position: relative; overflow: hidden; }
+.skill-card:hover { border-color: var(--border-bright); background: var(--surface-hover); }
+.skill-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--sc-card, var(--accent1)); opacity: 0.5; }
+.skill-card svg { width: 22px; height: 22px; margin-bottom: 0.7rem; display: block; opacity: 0.6; color: var(--sc-card, var(--accent1)); }
+.skill-card-stage { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3rem; }
+.skill-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.45rem; font-weight: 600; }
+.skill-card p { font-size: 0.84rem; color: var(--text-dim); line-height: 1.6; }
+.skill-progression { display: flex; gap: 0.25rem; margin-top: 0.75rem; }
+.prog-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+.prog-dot.on { background: var(--sc-card, var(--accent1)); }
+
+/* ── PHONEMIC PANEL ── */
+.phoneme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.phoneme-group { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; }
+.phoneme-group-title { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent1); margin-bottom: 0.85rem; }
+.phoneme-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.phoneme-row { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: all 0.18s; }
+.phoneme-row:last-child { border-bottom: none; }
+.phoneme-row:hover { opacity: 0.8; }
+.phoneme-symbol { font-family: 'DM Mono', monospace; font-size: 1.1rem; color: var(--accent1); min-width: 1.8rem; font-weight: 500; }
+.phoneme-examples { font-size: 0.82rem; color: var(--text-dim); line-height: 1.45; flex: 1; }
+.phoneme-note { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--text-dimmer); letter-spacing: 0.04em; }
+.phoneme-filter { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.ph-filter-btn { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 2px; background: transparent; color: var(--text-dim); cursor: pointer; transition: all 0.18s; }
+.ph-filter-btn:hover { border-color: var(--border-bright); color: var(--text); }
+.ph-filter-btn.active { background: var(--accent1); border-color: var(--accent1); color: var(--bg); }
+
+/* ── CHECKLIST ── */
+.checklist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.checklist-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.75rem; }
+.checklist-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.25rem; font-weight: 600; }
+.checklist-subtitle { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dimmer); margin-bottom: 1.25rem; }
+.checklist-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+.checklist-item:last-of-type { border-bottom: none; }
+.check-box { width: 16px; height: 16px; border: 1px solid var(--border-bright); border-radius: 2px; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-size: 0.65rem; color: transparent; }
+.checklist-item:hover .check-box { border-color: var(--accent1); }
+.checklist-item.checked .check-box { background: var(--accent1); border-color: var(--accent1); color: var(--bg); }
+.checklist-item.checked .check-text { color: var(--text-dimmer); text-decoration: line-through; }
+.check-text { font-size: 0.87rem; color: var(--text-dim); line-height: 1.5; }
+.checklist-progress { margin-top: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+.progress-bar { flex: 1; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent1); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+.progress-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--text-dimmer); white-space: nowrap; }
+
+/* ── RUBRIC ── */
+.rubric-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 2rem; }
+.rubric-table th { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dimmer); text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-bright); background: rgba(255,255,255,0.02); }
+.rubric-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-dim); vertical-align: top; line-height: 1.5; }
+.rubric-table tr:hover td { background: rgba(255,255,255,0.02); }
+.rubric-table td:first-child { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--text); font-weight: 600; white-space: nowrap; }
+.rubric-select { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.rubric-btn { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.85rem; border-radius: 2px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; transition: all 0.2s; }
+.rubric-btn.active { background: var(--accent4); color: var(--bg); border-color: var(--accent4); }
+.rubric-overflow { overflow-x: auto; }
+
+/* ── PHRASES ── */
+.phrases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
+.phrase-group { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; }
+.phrase-group h3 { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent1); margin-bottom: 1rem; }
+.phrase-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+.phrase-item:last-child { border-bottom: none; }
+.phrase-text { font-size: 0.87rem; color: var(--text-dim); font-style: italic; line-height: 1.5; flex: 1; }
+.phrase-copy { font-size: 0.65rem; opacity: 0; color: var(--accent1); transition: opacity 0.2s; flex-shrink: 0; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+.phrase-item:hover .phrase-copy { opacity: 1; }
+.phrase-item:hover .phrase-text { color: var(--text); }
+.phrase-item.copied .phrase-copy { color: var(--accent3); opacity: 1; }
+
+/* ── PROMPT CARDS ── */
+.prompts-section { background: rgba(255,255,255,0.012); }
+.prompt-controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.prompt-filter-row { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.pf-btn { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 2px; background: transparent; color: var(--text-dim); cursor: pointer; transition: all 0.18s; }
+.pf-btn:hover { border-color: var(--border-bright); color: var(--text); }
+.pf-btn.active { background: var(--accent1); border-color: var(--accent1); color: var(--bg); }
+.prompt-shuffle-btn { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.45rem 1.1rem; border-radius: 3px; border: 1px solid var(--accent1); background: transparent; color: var(--accent1); cursor: pointer; transition: all 0.2s; margin-left: auto; }
+.prompt-shuffle-btn:hover { background: var(--accent1); color: var(--bg); }
+.prompt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.prompt-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.4rem; transition: all 0.2s; position: relative; overflow: hidden; }
+.prompt-card:hover { background: var(--surface-hover); border-color: var(--border-bright); }
+.prompt-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--pc, var(--accent1)); opacity: 0.6; }
+.prompt-register { font-family: 'DM Mono', monospace; font-size: 0.57rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; color: var(--pc, var(--accent1)); }
+.prompt-text { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; line-height: 1.55; color: var(--text); margin-bottom: 0.75rem; }
+.prompt-follow { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+.prompt-follow strong { color: var(--text-dimmer); font-weight: 500; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 0.2rem; }
+
+/* ── ACTIVITIES + TIMER ── */
+.timer-layout { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: start; }
+.timer-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 230px; }
+.arc-svg { transform: rotate(-90deg); }
+.arc-bg { fill: none; stroke: var(--border); stroke-width: 3; }
+.arc-prog { fill: none; stroke: var(--accent1); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.timer-display { font-family: 'DM Mono', monospace; font-size: 2.4rem; letter-spacing: 0.06em; color: var(--accent1); line-height: 1; }
+.timer-label-el { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dimmer); }
+.timer-presets { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.t-preset { font-family: 'DM Mono', monospace; font-size: 0.63rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border); border-radius: 2px; background: transparent; color: var(--text-dimmer); cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.2s; }
+.t-preset:hover { border-color: var(--border-bright); color: var(--text-dim); }
+.t-preset.sel { background: var(--accent1); border-color: var(--accent1); color: var(--bg); }
+.timer-btns { display: flex; gap: 0.5rem; }
+.t-btn { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 1.1rem; border-radius: 3px; border: none; cursor: pointer; transition: all 0.2s; }
+.t-start { background: var(--accent1); color: var(--bg); }
+.t-start:hover { filter: brightness(1.12); }
+.t-reset { background: transparent; border: 1px solid var(--border); color: var(--text-dimmer); }
+.t-reset:hover { border-color: var(--border-bright); color: var(--text-dim); }
+.activities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
+.activity-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; transition: all 0.25s; cursor: pointer; }
+.activity-card:hover { background: var(--surface-hover); border-color: var(--border-bright); transform: translateY(-2px); }
+.activity-type { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.35rem; }
+.activity-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.45rem; }
+.activity-card p { font-size: 0.84rem; color: var(--text-dim); line-height: 1.55; margin-bottom: 0.85rem; }
+.activity-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.activity-tag { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; padding: 0.15rem 0.5rem; border-radius: 2px; border: 1px solid var(--border); color: var(--text-dimmer); text-transform: uppercase; }
+
+/* ── MODAL ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(7,9,15,0.92); z-index: 200; align-items: center; justify-content: center; padding: 2rem; backdrop-filter: blur(6px); }
+.modal-overlay.open { display: flex; }
+.modal { background: #0f1320; border: 1px solid var(--border-bright); border-radius: 8px; max-width: 580px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.25rem; position: relative; animation: slideUp 0.28s ease; }
+.modal-close { position: absolute; top: 1.1rem; right: 1.1rem; background: none; border: 1px solid var(--border); color: var(--text-dim); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.modal-close:hover { border-color: var(--accent5); color: var(--accent5); }
+.modal-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.4rem; }
+.modal h2 { font-family: 'Playfair Display', serif; font-size: 1.55rem; margin-bottom: 1.25rem; }
+.modal-body { color: var(--text-dim); font-size: 0.88rem; line-height: 1.7; }
+.modal-body p { margin-bottom: 0.8rem; }
+.modal-body p:last-child { margin: 0; }
+.modal-body ol, .modal-body ul { margin: 0.5rem 0 0.8rem 1.15rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.modal-body strong { color: var(--text); font-weight: 500; }
+
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 300; background: var(--accent3); color: var(--bg); font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; padding: 0.5rem 1rem; border-radius: 3px; opacity: 0; transform: translateY(6px); transition: all 0.22s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border); padding: 2.5rem 0; text-align: center; position: relative; z-index: 1; }
+footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-dimmer); }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text-dim); margin-bottom: 0.4rem; font-style: italic; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(22px); transition: all 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-links.open { display: flex; position: fixed; top: 56px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(7,9,15,0.97); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+  .nav-links.open a { padding: 0.75rem 2rem; display: block; }
+  .timer-layout { grid-template-columns: 1fr; }
+  .timer-panel { width: 100%; }
+  .ascent-wrapper { grid-template-columns: 32px 1fr; gap: 0 1rem; }
+  .hero { padding-top: 10rem; }
+}
+@media (max-width: 580px) {
+  .skill-card-grid, .checklist-grid, .phrases-grid, .activities-grid, .phoneme-grid, .prompt-grid { grid-template-columns: 1fr; }
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+  <div class="nav-brand">Speak Proficiently</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#sounds">Sounds</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+    <li><a href="#phrases">Phrases</a></li>
+    <li><a href="#prompts">Prompts</a></li>
+    <li><a href="#practice">Practice</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+</nav>
+
+<div class="stage-switcher">
+  <button class="stage-btn active" data-s="1" onclick="setStage(1)"><span class="sn">Stage 1</span><span class="st">Emerging</span><span class="sg">Grades 1–4</span></button>
+  <button class="stage-btn" data-s="2" onclick="setStage(2)"><span class="sn">Stage 2</span><span class="st">Developing</span><span class="sg">Grades 5–7</span></button>
+  <button class="stage-btn" data-s="3" onclick="setStage(3)"><span class="sn">Stage 3</span><span class="st">Confident</span><span class="sg">Grades 8–9</span></button>
+  <button class="stage-btn" data-s="4" onclick="setStage(4)"><span class="sn">Stage 4</span><span class="st">Proficient</span><span class="sg">Grades 10–12</span></button>
+  <button class="stage-btn" data-s="5" onclick="setStage(5)"><span class="sn">Stage 5</span><span class="st">Fluent</span><span class="sg">Graduation+</span></button>
+</div>
+
+<main>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow" id="heroEyebrow">Stage 1 · Emerging Speaker · Grades 1–4</div>
+    <h1>How to Speak <em>Proficiently</em></h1>
+    <p class="hero-subtitle" id="heroSub">Say what you mean. Sound like yourself. Keep going even when it's hard.</p>
+    <div class="hero-cta">
+      <a href="#framework" class="btn btn-primary">Explore the framework →</a>
+      <a href="#prompts" class="btn btn-ghost">Discussion prompts</a>
+    </div>
+    <div class="principle-box">
+      <div class="principle-label" id="startLabel">Where to begin</div>
+      <div class="principle-quote" id="startQuote">Speak. Don't wait until you feel ready — you will never feel ready. The speaking is what makes you ready.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── FRAMEWORK ── -->
+<section id="framework">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">The Framework</div>
+      <h2 class="section-title">Five stages of spoken fluency</h2>
+      <p class="section-intro" id="frameworkIntro">Spoken English is not a performance skill. It is a processing skill — listening, thinking, and speaking happen at the same time. These stages track how that processing becomes more natural.</p>
+    </div>
+    <div class="ascent-wrapper reveal">
+      <div class="ascent-spine">
+        <div class="spine-line spine-line-1" style="height:2rem"></div>
+        <div class="spine-node s1c" id="sn0" onclick="toggleCard(0)"></div>
+        <div class="spine-line spine-line-2"></div>
+        <div class="spine-node s2c" id="sn1" onclick="toggleCard(1)"></div>
+        <div class="spine-line spine-line-3"></div>
+        <div class="spine-node s3c" id="sn2" onclick="toggleCard(2)"></div>
+        <div class="spine-line spine-line-4"></div>
+        <div class="spine-node s4c" id="sn3" onclick="toggleCard(3)"></div>
+        <div class="spine-line spine-line-5"></div>
+        <div class="spine-node s5c" id="sn4" onclick="toggleCard(4)"></div>
+        <div class="spine-line spine-line-end" style="height:2rem"></div>
+      </div>
+      <div id="stageCardList"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── SKILLS ── -->
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Core Skills</div>
+      <h2 class="section-title">Eight disciplines</h2>
+      <p class="section-intro">Each discipline is practised at every stage. Select one to see how the demands develop.</p>
+    </div>
+    <div class="skills-tabs reveal" id="skillTabs">
+      <button class="tab-btn active" onclick="switchSkill('pronunciation',this)">Pronunciation</button>
+      <button class="tab-btn" onclick="switchSkill('fluency',this)">Fluency</button>
+      <button class="tab-btn" onclick="switchSkill('vocabulary',this)">Vocabulary</button>
+      <button class="tab-btn" onclick="switchSkill('grammar',this)">Grammar</button>
+      <button class="tab-btn" onclick="switchSkill('turntaking',this)">Turn-taking</button>
+      <button class="tab-btn" onclick="switchSkill('register',this)">Register</button>
+      <button class="tab-btn" onclick="switchSkill('discussion',this)">Discussion</button>
+      <button class="tab-btn" onclick="switchSkill('monitoring',this)">Self-monitoring</button>
+    </div>
+    <div id="skillPanels" class="reveal"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── SOUNDS ── -->
+<section id="sounds">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Sound Reference</div>
+      <h2 class="section-title">The sounds of English</h2>
+      <p class="section-intro">Common sounds that EFL learners find difficult. Each symbol is IPA. The examples show the sound in context — not just the spelling.</p>
+    </div>
+    <div class="phoneme-filter reveal">
+      <button class="ph-filter-btn active" onclick="filterPhonemes('all',this)">All sounds</button>
+      <button class="ph-filter-btn" onclick="filterPhonemes('vowels',this)">Vowels</button>
+      <button class="ph-filter-btn" onclick="filterPhonemes('consonants',this)">Consonants</button>
+      <button class="ph-filter-btn" onclick="filterPhonemes('difficult',this)">Often confused</button>
+    </div>
+    <div class="phoneme-grid reveal" id="phonemeGrid"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── CHECKLIST ── -->
+<section id="checklist">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Self-Assessment</div>
+      <h2 class="section-title">How am I speaking?</h2>
+      <p class="section-intro" id="clSub">Use this after a speaking task — a discussion, a presentation, or a conversation. Be honest.</p>
+    </div>
+    <div class="checklist-grid reveal" id="checklistGrid"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── RUBRIC ── -->
+<section id="rubric" style="background:rgba(255,255,255,0.01)">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Assessment</div>
+      <h2 class="section-title">Speaking rubric</h2>
+      <p class="section-intro">Use to assess a speaking task, a discussion, or a recorded response. Select your stage.</p>
+    </div>
+    <div class="rubric-select reveal">
+      <button class="rubric-btn" onclick="selectRubric('s1',this)">Stage 1</button>
+      <button class="rubric-btn active" onclick="selectRubric('s3',this)">Stage 3</button>
+      <button class="rubric-btn" onclick="selectRubric('s5',this)">Stage 5</button>
+    </div>
+    <div class="rubric-overflow reveal">
+      <table class="rubric-table">
+        <thead><tr><th>Criterion</th><th>Beginning</th><th>Developing</th><th>Proficient</th><th>Excellent</th></tr></thead>
+        <tbody id="rubricBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── PHRASES ── -->
+<section id="phrases">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Spoken Language</div>
+      <h2 class="section-title">Useful phrases</h2>
+      <p class="section-intro" id="phraseSub">Phrases for real conversations — buying time, disagreeing, asking for clarification, taking turns. Tap to copy.</p>
+    </div>
+    <div class="phrases-grid reveal" id="phrasesGrid"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── PROMPTS ── -->
+<section id="prompts" class="prompts-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Discussion Prompts</div>
+      <h2 class="section-title">Conversation starters</h2>
+      <p class="section-intro">Use these to start or sustain a discussion. Filter by register. Shuffle for a random set.</p>
+    </div>
+    <div class="prompt-controls reveal">
+      <div class="prompt-filter-row">
+        <button class="pf-btn active" onclick="filterPrompts('all',this)">All</button>
+        <button class="pf-btn" onclick="filterPrompts('opinion',this)">Opinion</button>
+        <button class="pf-btn" onclick="filterPrompts('academic',this)">Academic</button>
+        <button class="pf-btn" onclick="filterPrompts('social',this)">Social</button>
+        <button class="pf-btn" onclick="filterPrompts('ethical',this)">Ethical</button>
+      </div>
+      <button class="prompt-shuffle-btn" onclick="shufflePrompts()">Shuffle →</button>
+    </div>
+    <div class="prompt-grid reveal" id="promptGrid"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── PRACTICE ── -->
+<section id="practice">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Practice</div>
+      <h2 class="section-title">Activities &amp; timer</h2>
+      <p class="section-intro">Speaking improves by speaking. Use the timer with any activity.</p>
+    </div>
+    <div class="timer-layout reveal">
+      <div>
+        <div class="section-label" style="margin-bottom:0.75rem">Timer</div>
+        <div class="timer-panel">
+          <svg class="arc-svg" width="100" height="100" viewBox="0 0 100 100">
+            <circle class="arc-bg" cx="50" cy="50" r="44"/>
+            <circle class="arc-prog" id="arcProg" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-display" id="timerDisp">02:00</div>
+          <div class="timer-label-el" id="timerLbl">Ready</div>
+          <div class="timer-presets">
+            <button class="t-preset" onclick="setTimer(60,this)">1 min</button>
+            <button class="t-preset sel" onclick="setTimer(120,this)">2 min</button>
+            <button class="t-preset" onclick="setTimer(180,this)">3 min</button>
+            <button class="t-preset" onclick="setTimer(300,this)">5 min</button>
+            <button class="t-preset" onclick="setTimer(480,this)">8 min</button>
+          </div>
+          <div class="timer-btns">
+            <button class="t-btn t-start" id="timerStartBtn" onclick="timerToggle()">Start</button>
+            <button class="t-btn t-reset" onclick="timerReset()">Reset</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:0.75rem">Activities</div>
+        <div class="activities-grid" id="activitiesGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">How to Speak Proficiently</div>
+    <p>Express ideas clearly, accurately, and naturally · DSP English Hub · One framework, five reading levels</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalInner"></div>
+  </div>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+
+const HERO_DATA = {
+  1:{ eyebrow:'Stage 1 · Emerging Speaker · Grades 1–4', sub:'Say what you mean. Sound like yourself. Keep going even when it\'s hard.', quote:'Speak. Don\'t wait until you feel ready — you will never feel ready. The speaking is what makes you ready.' },
+  2:{ eyebrow:'Stage 2 · Developing Speaker · Grades 5–7', sub:'Build your confidence. Expand your range. Start noticing how English sounds.', quote:'The goal is not perfection. The goal is communication — and communication gets better every time you try.' },
+  3:{ eyebrow:'Stage 3 · Confident Speaker · Grades 8–9', sub:'Engage with other speakers. Hold your own in a conversation. Adapt to the room.', quote:'Speaking proficiently is not about sounding like a native speaker. It is about being understood — and understanding — in any room you enter.' },
+  4:{ eyebrow:'Stage 4 · Proficient Speaker · Grades 10–12', sub:'Argue, discuss, persuade. Control register. Manage conversation as a skill.', quote:'At this level, the goal is not fluency for its own sake. The goal is using language precisely enough that your ideas can be heard as well as they are thought.' },
+  5:{ eyebrow:'Stage 5 · Fluent Communicator · Graduation+', sub:'Language becomes instinct. Precision, presence, and adaptability in any context.', quote:'The fluent speaker does not think about language. They think through it — and their ideas arrive exactly where they were aimed.' }
+};
+
+const FRAMEWORK = [
+  { sClass:'s1c', num:'Stage 01', badge:'Primary · Grades 1–4', name:'Emerging Speaker', meta:'Ages 6–10',
+    tags:['Saying sounds clearly','Simple sentences','Answering questions','Vocabulary: classroom English'],
+    descs:{ 1:'Speak up. Say what you know. Don\'t worry about mistakes — every mistake is evidence that you are trying.', 2:'We start here. The first stage is about courage — using the English you have, however little it feels.', 3:'This is the foundation. Every skill at Stage 3 is built on what students learn to do here.', 4:'The speaking habits formed at Stage 1 — willingness to attempt, tolerance of error — are still essential at Stage 4.', 5:'Automaticity at Stage 5 begins with the willingness practised at Stage 1.' },
+    focus:{ 1:'Speak in full sentences. Use words you know. Ask for help when you need it.', 2:'Using classroom English confidently. Simple sentences. Sounds.', 3:'Courage, volume, basic intelligibility — the non-negotiables that every stage rests on.', 4:'The non-negotiables that every stage rests on.', 5:'The origin of all spoken fluency: willingness to speak despite imperfection.' },
+    success:{ 1:'The listener understands what you mean.', 2:'The listener understands what you mean.', 3:'The listener understands both the content and the speaker\'s intention.', 4:'The listener can follow and engage with the idea being expressed.', 5:'The listener receives the idea exactly as intended.' },
+    challenge:{ 1:'Ask your teacher a question in English today — a real one, not a rehearsed one.', 2:'Have a 30-second conversation in English about anything. Time yourself.', 3:'Observe a Stage 1 speaker. What do they need most? What do you still need from Stage 1?', 4:'Identify one habit from Stage 1 you have fully automatised. One you haven\'t.', 5:'Reflect on what Stage 1 courage still looks like at Stage 5 — and when you last needed it.' }
+  },
+  { sClass:'s2c', num:'Stage 02', badge:'Lower Secondary · Grades 5–7', name:'Developing Speaker', meta:'Ages 10–13',
+    tags:['Connected speech','Sentence stress','Vocabulary building','Simple repair strategies'],
+    descs:{ 1:'At Stage 2, speakers start to sound more natural — sentences connect, rhythm develops, vocabulary grows.', 2:'Your English is growing. At this stage you start to notice how English actually sounds — not just what words mean.', 3:'Stage 2 is where speakers first develop self-awareness: noticing how they sound, not just what they say.', 4:'The prosodic awareness built at Stage 2 underpins the register control that Stage 4 demands.', 5:'The rhythm and connected speech automatised at Stage 2 becomes invisible background processing at Stage 5.' },
+    focus:{ 1:'Speaking in longer turns. Linking words. Asking follow-up questions.', 2:'Sentence stress. Linking words together. Vocabulary beyond single words.', 3:'Noticing your own speech patterns. Beginning to self-correct.', 4:'The prosodic foundations of academic speech.', 5:'What automatised rhythm looks like — and how it was built.' },
+    success:{ 1:'Sentences connect. Longer answers. Fewer one-word responses.', 2:'Speech flows more naturally. The listener doesn\'t have to work as hard.', 3:'The speaker is audibly developing — rhythm, vocabulary, self-awareness are all present.', 4:'Speech at this stage is a clear stepping stone toward Stage 4 register control.', 5:'Stage 2 speakers at their best show exactly what needs to be automatised to reach Stage 5.' },
+    challenge:{ 1:'Record yourself speaking for 30 seconds. Listen back once. What do you notice?', 2:'Record yourself speaking for 30 seconds. Listen back once. What do you notice?', 3:'Listen to a Stage 2 speaker. Identify what is developing and what is still forming.', 4:'Identify the Stage 2 habits you still use — deliberately or automatically.', 5:'Articulate the difference between Stage 2 self-consciousness and Stage 5 self-monitoring.' }
+  },
+  { sClass:'s3c', num:'Stage 03', badge:'Middle Secondary · Grades 8–9', name:'Confident Speaker', meta:'Ages 13–15',
+    tags:['Conversation management','Hedging & softening','Register awareness','Handling misunderstanding'],
+    descs:{ 1:'Confident speakers can hold a conversation — ask questions, respond, keep things moving.', 2:'At Stage 3, speakers engage with other people\'s ideas, not just express their own.', 3:'Hold a real conversation. Adapt to who you\'re talking to. Handle misunderstanding with confidence.', 4:'Stage 3 is where speakers first encounter the register demands that Academic English requires.', 5:'The interactive fluency built at Stage 3 is what Stage 5 makes invisible.' },
+    focus:{ 1:'Keeping a conversation going. Asking follow-up questions.', 2:'Responding to what others say. Not just waiting for your turn.', 3:'Turn-taking, hedging, register, and repair — the four skills that turn talking into conversation.', 4:'The interactive precision that academic discussion requires.', 5:'Fluid interaction as automatic background processing.' },
+    success:{ 1:'You can have a conversation with a native speaker for two minutes without stopping.', 2:'You can hold a conversation about a topic you haven\'t prepared for.', 3:'The listener feels heard, engaged, and able to respond naturally.', 4:'The conversation develops — each turn adds something to the previous one.', 5:'The interaction feels effortless to the other person.' },
+    challenge:{ 1:'Have a two-minute conversation in English with someone you don\'t usually speak English with.', 2:'Have a conversation where you only ask questions for the first minute.', 3:'Hold a conversation for 5 minutes on a topic you\'ve never thought about before. No preparation.', 4:'Hold a 5-minute academic discussion. Afterwards, note every register choice you made deliberately.', 5:'Have a 10-minute conversation across a significant register gap (expert/novice, formal/informal). Reflect on every adaptation.' }
+  },
+  { sClass:'s4c', num:'Stage 04', badge:'Upper Secondary · Grades 10–12', name:'Proficient Speaker', meta:'Ages 15–18',
+    tags:['Academic discussion','Argument & counter-argument','Precision vocabulary','Formal & informal register'],
+    descs:{ 1:'One day you will be able to discuss complex ideas clearly in English. Every stage builds towards this.', 2:'At Stage 4, speakers use English to argue, evaluate, and persuade — not just communicate.', 3:'Stage 4 is the destination for most secondary school students — where language serves thinking, not the other way around.', 4:'Language serves ideas. Every vocabulary choice, register shift, and structural decision is deliberate.', 5:'Stage 4 is where deliberate control begins. Stage 5 is where that control becomes automatic.' },
+    focus:{ 1:'Complex ideas, expressed simply. This is the long-term goal.', 2:'Using academic register. Arguing a position. Agreeing and disagreeing precisely.', 3:'Academic vocabulary in use. Argument structure in real time. Precise register control.', 4:'Precision, register, argumentation — deployed deliberately and audibly.', 5:'The point at which Stage 4 deliberateness begins to become Stage 5 instinct.' },
+    success:{ 1:'The listener follows a complex idea expressed in clear English.', 2:'The listener can engage with the argument, not just the content.', 3:'The listener feels the speaker\'s command of language as well as their command of the idea.', 4:'The listener can both follow and evaluate the argument in real time.', 5:'The argument lands with force, precision, and apparent effortlessness.' },
+    challenge:{ 1:'Explain one complex idea from your favourite subject in English to someone younger.', 2:'Discuss a topic you care about in academic English for 3 minutes. Record it.', 3:'Lead a 5-minute discussion on a contested topic. Argue a position you haven\'t pre-decided.', 4:'Lead a 10-minute seminar discussion on a topic you researched. Accept challenge from the floor.', 5:'Be the most under-prepared person in a room of experts. Hold your own. Reflect on how.' }
+  },
+  { sClass:'s5c', num:'Stage 05', badge:'Graduation · Beyond', name:'Fluent Communicator', meta:'Age 18+',
+    tags:['Instinctive fluency','Cross-cultural awareness','Code-switching','Sustained register control'],
+    descs:{ 1:'This is where all the practice takes you — language that feels like thinking, not translating.', 2:'This is where everything becomes natural. Language serves thought without interrupting it.', 3:'All eight skills from Stages 1–4 are now available automatically. The speaker adapts without deliberation.', 4:'The deliberate skills of Stage 4 have become the automatic skills of Stage 5.', 5:'Language and thought are no longer separate. The speaker operates in English as naturally as in their first language — with all the nuance, precision, and range that implies.' },
+    focus:{ 1:'This is the goal. Everything you do now is building towards this.', 2:'Everything you practise now is building towards this moment.', 3:'Real-time adaptation. Invisible technique. Thinking in English, not through it.', 4:'Automaticity. The gap between Stage 4 and Stage 5 is not knowledge — it is speed of access.', 5:'The integration of all eight disciplines into a unified, automatic communicative competence.' },
+    success:{ 1:'You feel comfortable speaking English in any situation.', 2:'You forget you are speaking a second language.', 3:'The listener experiences a speaker — not a language learner.', 4:'The listener engages with ideas, not language.', 5:'There is no gap between what the speaker thinks and what the listener receives.' },
+    challenge:{ 1:'Keep going. You will reach this stage.', 2:'Find something that still challenges you at Stage 2 and target it specifically.', 3:'Identify the Stage 4 skill you are closest to automatising. Work specifically on that one.', 4:'Identify the one deliberate Stage 4 skill that still costs you cognitive effort. That is your Stage 5 target.', 5:'Speak for 10 minutes on an unfamiliar topic to a mixed audience — experts and novices. Adapt continuously. Reflect on what was still deliberate.' }
+  }
+];
+
+const SKILLS = {
+  pronunciation:{ label:'Pronunciation & Intelligibility', icon:'vol', cards:[
+    { title:'Sounds', bodies:['Say each word clearly. Take your time.','Practise the sounds that are hardest for you — /θ/, /ð/, /v/, /w/.','Work on sentence stress: important words are louder and longer.','Connected speech: "want to" → "wanna", "going to" → "gonna". Know when these are appropriate.','At mastery level, pronunciation serves meaning — stress, intonation, and rhythm all signal intent precisely.'] },
+    { title:'Rhythm & stress', bodies:['English is a stress-timed language — some syllables are stronger than others.','Content words (nouns, verbs, adjectives) are usually stressed. Function words (the, a, of) are usually weak.','Sentence stress shifts meaning: "I didn\'t say she stole it" changes with each stressed word.','Weak forms are essential to natural rhythm: "can" in "I can do it" sounds like /kən/ in fluent speech.','Full control of stress placement as a meaning-making tool.'] },
+    { title:'Intonation', bodies:['Your voice goes up at the end of a question and down at the end of a statement.','Rising intonation can signal you haven\'t finished speaking yet.','Intonation conveys attitude: same words, different intonation = different meaning.','In academic contexts, falling intonation on key terms signals confidence and authority.','Intonation as a rhetorical tool — certainty, invitation, challenge all have distinct patterns.'] }
+  ]},
+  fluency:{ label:'Fluency & Spontaneous Speech', icon:'wave', cards:[
+    { title:'Managing hesitation', bodies:['"Um" and "uh" are normal. Everyone uses them.','Use fillers: "Well…", "Let me think…", "That\'s a good question."','Plan to use fillers deliberately — they buy thinking time without sounding unprepared.','Limit fillers to one type. Multiple fillers signal a lack of resources; controlled hesitation signals thought.','At mastery level, pauses are used for effect, not to compensate for processing difficulty.'] },
+    { title:'Repair strategies', bodies:['If you say the wrong word, just correct it: "I mean…"','Start again: "What I\'m trying to say is…"','Paraphrase: explain the idea a different way if you can\'t find the word.','Reformulate more precisely: "Or more accurately…", "To put it another way…"','Repair is invisible at Stage 5 — seamless self-correction that the listener barely notices.'] },
+    { title:'Flow & pacing', bodies:['Don\'t rush. Slow down when the idea is important.','It\'s OK to take a breath between sentences.','Vary your pace — slow for complex ideas, slightly faster for supporting detail.','Pacing control: slowing deliberately at key claims, accelerating through background information.','Pacing as a rhetorical tool — slowing to land an argument, silence before a key point.'] }
+  ]},
+  vocabulary:{ label:'Vocabulary in Use', icon:'vocab', cards:[
+    { title:'Using what you know', bodies:['Use the words you know. Simple words used correctly beat complex words used wrong.','If you don\'t know the exact word, describe it: "It\'s like a… but smaller."','Paraphrase freely. It is a skill, not a failure.','At Stage 3, begin using collocations — words that naturally go together in English.','Lexical precision: choosing the word that carries exactly the right meaning, not approximately the right meaning.'] },
+    { title:'Building range', bodies:['Learn words in groups — not just "happy" but "happy, pleased, content, delighted, satisfied".','Notice which words appear with which other words (collocations).','Academic vocabulary: "analyse", "evaluate", "justify", "demonstrate" — these are the verbs of academic discussion.','Develop a vocabulary for hedging: "It could be argued…", "The evidence suggests…", "This is open to interpretation."','At mastery level, lexical choice is never accidental — every word earns its place.'] },
+    { title:'Vague language', bodies:['"Stuff", "thing", "kind of", "sort of" are fine in casual speech.','In academic contexts, vague language signals uncertainty — which is sometimes exactly the right signal.','Use vague language purposefully: "something along those lines" can invite expansion.','Control vague language: know when it signals genuine uncertainty and when it signals imprecision.','Eliminate unintentional vagueness entirely. Use it only when it serves a communicative purpose.'] }
+  ]},
+  grammar:{ label:'Grammar in Spoken English', icon:'grammar', cards:[
+    { title:'Spoken grammar is different', bodies:['Speaking is not writing out loud. Spoken English has its own grammar.','Incomplete sentences are normal in conversation: "Coffee?" "Please."','Questions don\'t always rise at the end: "You\'re coming, yeah?"','Understand the difference between spoken and written grammar — and use each appropriately.','Full command of the spoken/written grammar distinction — deploying each register\'s grammar precisely.'] },
+    { title:'Tails and heads', bodies:['A tail adds something at the end: "It\'s too difficult, this exam."','A head sets the topic first: "That film, I really didn\'t like it."','These are standard features of conversational English — not mistakes.','Use tails deliberately to emphasise: "She won, didn\'t she" vs "She won, Sarah did."','Deploy heads and tails as discourse management tools — foregrounding topics, managing information flow.'] },
+    { title:'Accuracy under pressure', bodies:['Mistakes in tense and agreement are normal when speaking quickly.','Focus on meaning first. Form second.','Self-correct without apologising: just say it again correctly.','Monitor your own accuracy in real time — notice when you\'ve made an error and repair it naturally.','At Stage 5, grammatical accuracy is largely automatic. Monitoring resources are freed for meaning and effect.'] }
+  ]},
+  turntaking:{ label:'Turn-taking & Interaction', icon:'turns', cards:[
+    { title:'Taking the floor', bodies:['Wait for the other person to finish. Then speak.','Raise your hand, make eye contact, or lean forward to signal you want to speak.','Learn to interrupt politely: "Can I add something?" or "Just to pick up on that…"','Take the floor assertively when you need to: "I\'d like to develop that point…"','At mastery level, turn-taking is instinctive — you signal and claim turns without visible effort.'] },
+    { title:'Yielding the floor', bodies:['Look at someone when you want them to speak.','A question is an invitation: end your turn with one to pass it on.','Signal you\'ve finished: falling intonation, a pause, eye contact.','Manage turn length: in formal contexts, turns are longer; in casual conversation, shorter.','Fluid turn management — taking, holding, and yielding turns as a continuous flow, not discrete transactions.'] },
+    { title:'Active listening', bodies:['Nod. Say "mm" or "yeah" or "right" to show you\'re listening.','Summarise what someone said before you disagree: "So you\'re saying that…?"','Ask a follow-up question — it proves you were listening.','Active listening in academic contexts includes tracking argument structure, not just content.','The fluent speaker listens differently: tracking logic, evaluating claims, preparing responses — all simultaneously.'] }
+  ]},
+  register:{ label:'Register & Appropriacy', icon:'register', cards:[
+    { title:'Formal vs informal', bodies:['How you speak changes depending on who you\'re talking to.','With friends: "What are you up to?". With a teacher: "Could I ask something?"','Start more formally than you think you need to. It\'s easier to relax register than to recover from informality.','Academic register: longer sentences, hedging, precise vocabulary, impersonal constructions.','At Stage 5, register shifts are automatic and invisible — the listener never feels a change; they just feel comfortable.'] },
+    { title:'Academic register', bodies:['Academic English in speech is formal but not rigid — it\'s clear, precise, and measured.','Avoid: "I think", "like", "basically", "you know" in academic contexts.','Use: "In my view", "The evidence suggests", "This implies", "One might argue that…"','Hedging is a feature of academic register, not a weakness: "This could be interpreted as…"','Sustained academic register under pressure — when the argument gets harder, the language doesn\'t collapse.'] },
+    { title:'Code-switching', bodies:['It\'s normal to speak differently in different situations.','Code-switching between informal and formal English is a skill — not inconsistency.','In a job interview you speak differently than with friends. Both are correct.','Code-switching between academic and conversational register — instantly, on cue, as the context shifts.','At mastery level, code-switching is fully automatic. The speaker always speaks as the situation requires.'] }
+  ]},
+  discussion:{ label:'Discussion Skills', icon:'discuss', cards:[
+    { title:'Agreeing & disagreeing', bodies:['"Yes", "No", "I agree", "I don\'t agree" — these are enough to start.','Agree: "That\'s a good point." Disagree: "I\'m not sure about that."','Disagree politely: "I see what you mean, but I think…"','Partial agreement: "I agree up to a point, but…" / "That\'s true in some cases, however…"','Disagree with precision: name exactly what you are disagreeing with, not the speaker\'s whole position.'] },
+    { title:'Building on others', bodies:['Repeat what someone said before you add to it: "You said X — I\'d add…"','Connect to the previous point: "Following on from that…"','Challenge constructively: "Can you say more about why…?"','Develop others\' ideas: "Building on what you said, one could argue…"','Use the floor to advance the discussion, not just occupy it — every turn should add something.'] },
+    { title:'Managing the discussion', bodies:['Ask questions to keep things going: "What do you think?"','Bring someone in: "What about you, do you agree?"','Summarise at key moments: "So far we\'ve said that…"','Steer the discussion: "We might be missing the question of…" / "This raises another issue…"','At Stage 5, discussion management is invisible — the speaker shapes the conversation without appearing to direct it.'] }
+  ]},
+  monitoring:{ label:'Self-monitoring & Repair', icon:'monitor', cards:[
+    { title:'Noticing errors', bodies:['Everyone makes mistakes when speaking. That is completely normal.','If you notice an error, you can fix it: just say the right version.','Don\'t stop speaking to apologise — correct it and continue.','Develop real-time awareness of your most frequent error types. Monitor specifically for those.','At Stage 5, monitoring operates below the level of conscious attention — automatic error detection and correction.'] },
+    { title:'Self-correction', bodies:['"I mean…", "What I meant was…", "Or rather…" — these are all natural repair phrases.','Repair shows linguistic awareness, not weakness.','Time your repairs: too early sounds obsessive; too late loses the listener.','Repair grammatical errors, lexical imprecision, and pragmatic errors (wrong register, wrong tone) — all require different strategies.','Seamless repair: the listener is never aware a correction has occurred.'] },
+    { title:'Reflection after speaking', bodies:['After speaking, ask yourself: did they understand me?','Note one thing you want to improve before the next time.','Record yourself speaking and listen back once a week.','After academic discussions: identify one moment your language failed your idea. Work on that specific gap.','The internal observer — monitoring performance in real time and adjusting without interrupting flow.'] }
+  ]}
+};
+
+const PHONEMES = [
+  { category:'vowels', group:'Short vowels', sounds:[
+    { ipa:'/ɪ/', ex:'bit, kit, swim', note:'vs /iː/ in "beat"' },
+    { ipa:'/e/', ex:'bed, red, ten', note:'vs /æ/ in "bad"' },
+    { ipa:'/æ/', ex:'cat, bad, man', note:'often raised in EFL speech' },
+    { ipa:'/ʌ/', ex:'cup, love, blood', note:'not the same as /a/' },
+    { ipa:'/ɒ/', ex:'hot, shop, not', note:'British RP only' },
+    { ipa:'/ʊ/', ex:'book, foot, good', note:'vs /uː/ in "boot"' },
+  ]},
+  { category:'vowels', group:'Long vowels', sounds:[
+    { ipa:'/iː/', ex:'beat, see, feel', note:'longer and tenser than /ɪ/' },
+    { ipa:'/ɑː/', ex:'car, bath, start', note:'British English; /æ/ in American' },
+    { ipa:'/ɔː/', ex:'law, more, thought', note:'rounded lips' },
+    { ipa:'/uː/', ex:'boot, food, true', note:'tenser than /ʊ/' },
+    { ipa:'/ɜː/', ex:'bird, word, heard', note:'common in EFL errors' },
+  ]},
+  { category:'vowels', group:'Diphthongs', sounds:[
+    { ipa:'/eɪ/', ex:'face, day, make', note:'glides from /e/ to /ɪ/' },
+    { ipa:'/aɪ/', ex:'price, my, time', note:'glides from /a/ to /ɪ/' },
+    { ipa:'/ɔɪ/', ex:'choice, boy, coin', note:'glides from /ɔ/ to /ɪ/' },
+    { ipa:'/əʊ/', ex:'go, home, know', note:'British; /oʊ/ in American' },
+    { ipa:'/aʊ/', ex:'mouth, now, down', note:'glides from /a/ to /ʊ/' },
+  ]},
+  { category:'consonants', group:'Dental fricatives', sounds:[
+    { ipa:'/θ/', ex:'think, three, bath', note:'tongue between teeth; often /t/ or /s/ in EFL' },
+    { ipa:'/ð/', ex:'this, then, breathe', note:'voiced; often /d/ in EFL' },
+  ]},
+  { category:'consonants', group:'Other frequently confused', sounds:[
+    { ipa:'/v/', ex:'van, live, valve', note:'vs /b/ in many L1s' },
+    { ipa:'/w/', ex:'wet, world, win', note:'vs /v/ in many L1s' },
+    { ipa:'/r/', ex:'red, run, arrive', note:'not trilled in English' },
+    { ipa:'/l/', ex:'light, feel, bell', note:'"dark L" at end of syllables' },
+    { ipa:'/h/', ex:'hat, behind, whole', note:'often dropped in casual speech' },
+    { ipa:'/ŋ/', ex:'sing, ring, long', note:'not /ng/ — one sound, not two' },
+  ]},
+  { category:'difficult', group:'Minimal pairs — common confusions', sounds:[
+    { ipa:'/θ/ vs /s/', ex:'"think" vs "sink" · "mouth" vs "mouse"', note:'tongue position is the key difference' },
+    { ipa:'/v/ vs /b/', ex:'"van" vs "ban" · "veil" vs "bail"', note:'/v/ is friction; /b/ is a stop' },
+    { ipa:'/w/ vs /v/', ex:'"wet" vs "vet" · "wine" vs "vine"', note:'/w/ uses rounded lips, no friction' },
+    { ipa:'/ɪ/ vs /iː/', ex:'"bit" vs "beat" · "ship" vs "sheep"', note:'length and tension both differ' },
+    { ipa:'/æ/ vs /e/', ex:'"bad" vs "bed" · "man" vs "men"', note:'jaw drops lower for /æ/' },
+    { ipa:'/ʌ/ vs /ɑː/', ex:'"cup" vs "carp" · "bun" vs "barn"', note:'length is the primary cue' },
+  ]}
+];
+
+const CHECKLISTS = {
+  1:[
+    { title:'After speaking', sub:'How did it go?', items:['The listener understood what I said.','I used full sentences, not just single words.','I spoke loudly enough to be heard.','I kept going even when I made a mistake.'] },
+    { title:'Sounds', sub:'What to practise', items:['I tried to say every word clearly.','I repeated words I found difficult.','I asked for a word when I didn\'t know it.'] }
+  ],
+  2:[
+    { title:'Fluency', sub:'How did I sound?', items:['I spoke in longer turns than before.','I connected my sentences together.','I used "well", "so", or "let me think" to buy time.','I repaired a mistake by saying it again correctly.'] },
+    { title:'Interaction', sub:'Did I engage?', items:['I responded to what the other person actually said.','I asked at least one follow-up question.','I didn\'t just wait for my turn — I listened.'] },
+    { title:'After', sub:'Reflection', items:['One thing I did well.','One thing I want to improve next time.'] }
+  ],
+  3:[
+    { title:'Fluency', sub:'Flow and confidence', items:['I spoke without stopping for more than 3 seconds.','I used a repair strategy when I lost my way.','I maintained my point under pressure.','I didn\'t switch to my L1 when it got difficult.'] },
+    { title:'Interaction', sub:'Conversation skills', items:['I took turns without interrupting rudely.','I built on what others said, not just my own point.','I used hedging at least once ("I think", "it seems to me").','I adapted my language to the person I was speaking to.'] },
+    { title:'Accuracy', sub:'Language choices', items:['I chose vocabulary carefully at key moments.','I self-corrected at least once, naturally.','My register matched the situation.'] },
+    { title:'After', sub:'Reflection', items:['One moment my language failed my idea.','One thing I want to practise before next time.'] }
+  ],
+  4:[
+    { title:'Argument & precision', sub:'Academic speaking', items:['I stated my position clearly at the start.','I used evidence to support my claims.','I acknowledged at least one counter-argument.','I distinguished my view from fact ("In my view…").','I used academic vocabulary accurately.'] },
+    { title:'Interaction', sub:'Discussion quality', items:['I engaged directly with others\' arguments, not just my own.','I challenged a view precisely — naming what I disagreed with.','I controlled my register throughout.','I managed the floor — took turns, yielded, and built on others.'] },
+    { title:'Monitoring', sub:'Real-time awareness', items:['I noticed when my language was imprecise and corrected it.','I identified the moment my argument was weakest.','I noted one register error I made.'] },
+    { title:'After', sub:'Reflection', items:['The gap between what I intended and what I expressed.','The one deliberate language choice that worked best.','My Stage 5 target: one skill still costing me cognitive effort.'] }
+  ],
+  5:[
+    { title:'Integration', sub:'Instinct & automaticity', items:['Language served my thinking — it didn\'t interrupt it.','I adapted register without deliberation.','I managed the interaction without appearing to manage it.'] },
+    { title:'Precision', sub:'Mastery markers', items:['Every word choice was intentional.','I used silence deliberately at least once.','I repaired without the listener noticing.','My argument developed through the conversation, not despite it.'] },
+    { title:'Reflection', sub:'The mastery loop', items:['I identified the gap between intention and effect.','I identified the one skill still demanding conscious effort.','I articulated specifically what Stage 5 still requires from me.'] }
+  ]
+};
+
+const RUBRICS = {
+  s1:[
+    ['Intelligibility','Very difficult to understand','Mostly understandable with effort','Clearly understandable','Clear and easy to follow throughout'],
+    ['Fluency','Stops frequently; very hesitant','Some hesitation; uneven flow','Generally flowing; occasional pauses','Smooth and confident throughout'],
+    ['Vocabulary','Very limited; often searches for words','Basic vocabulary; some gaps','Adequate range; communicates clearly','Good range used accurately and naturally'],
+    ['Interaction','Does not respond to others','Responds with prompting','Responds and asks simple questions','Engages naturally; asks and answers well'],
+  ],
+  s3:[
+    ['Pronunciation','Frequently impedes understanding','Occasionally impedes understanding','Generally clear; errors are minor','Clear and accurate; natural rhythm'],
+    ['Fluency','Halting; many pauses and repairs','Some pauses; recovers adequately','Flows well; pauses are purposeful','Natural and confident; pauses are controlled'],
+    ['Vocabulary','Limited range; frequent gaps','Adequate for the task; some imprecision','Good range; used accurately in context','Wide range; precise and idiomatic choices'],
+    ['Grammar in speech','Many errors; impedes communication','Errors present but do not impede','Generally accurate; self-corrects','Accurate; uses spoken grammar appropriately'],
+    ['Turn-taking','Does not manage turns well','Takes turns with prompting','Manages turns naturally','Fluent turn management; builds on others'],
+    ['Register','Register often inappropriate','Some awareness of register','Generally appropriate register','Consistently appropriate; adapts smoothly'],
+  ],
+  s5:[
+    ['Precision','Ideas frequently lost in language','Ideas mostly communicated','Ideas communicated clearly and accurately','Language serves ideas with complete precision'],
+    ['Fluency & pace','Hesitation and pacing issues throughout','Generally fluent with occasional breakdown','Fluent; pace well-controlled','Entirely fluent; pace and pause are tools'],
+    ['Lexical range & accuracy','Limited; imprecise; gaps evident','Adequate; occasional imprecision','Good range used accurately','Wide, precise, idiomatic — every word earns its place'],
+    ['Register control','Register inconsistent or inappropriate','Mostly appropriate; occasional lapse','Consistent and appropriate throughout','Seamless code-switching; register always serves context'],
+    ['Interaction & discussion','Does not engage constructively','Engages but doesn\'t develop others\' ideas','Engages constructively; builds on others','Shapes the discussion; every turn advances it'],
+    ['Self-monitoring','Errors unnoticed and uncorrected','Some self-correction; some errors remain','Self-corrects naturally; errors are rare','Seamless monitoring; repair invisible to the listener'],
+  ]
+};
+
+const PHRASES = {
+  1:[
+    { title:'Starting', phrases:['"I want to say…"','"I think…"','"I know that…"'] },
+    { title:'When stuck', phrases:['"Can you help me? I don\'t know the word."','"How do you say… in English?"','"Can you say that again, please?"'] },
+  ],
+  2:[
+    { title:'Buying time', phrases:['"Well…"','"Let me think about that."','"That\'s a good question."','"Hmm, I\'m not sure, but…"'] },
+    { title:'Agreeing', phrases:['"Yes, I agree."','"That\'s right."','"I think so too."'] },
+    { title:'Disagreeing', phrases:['"I\'m not sure about that."','"I don\'t really agree."','"I think it\'s different because…"'] },
+    { title:'Asking for clarification', phrases:['"Sorry, what do you mean?"','"Could you say that again?"','"I don\'t understand — can you explain?"'] },
+  ],
+  3:[
+    { title:'Taking a turn', phrases:['"Can I add something?"','"Just to pick up on that point…"','"I\'d like to come back to what you said about…"'] },
+    { title:'Hedging', phrases:['"I think…" / "I feel…" / "In my view…"','"It seems to me that…"','"I could be wrong, but…"','"As far as I know…"'] },
+    { title:'Agreeing & disagreeing', phrases:['"That\'s a fair point, but…"','"I see what you mean — I\'d add, though, that…"','"I\'m not convinced by that argument because…"','"I agree up to a point, but…"'] },
+    { title:'Repair', phrases:['"What I mean is…"','"Or rather…"','"Let me rephrase that…"','"To put it another way…"'] },
+    { title:'Checking understanding', phrases:['"Does that make sense?"','"Am I making myself clear?"','"Do you follow?"'] },
+  ],
+  4:[
+    { title:'Academic argument', phrases:['"My position is that…"','"The evidence suggests…"','"This could be interpreted as…"','"One might argue that… however…"'] },
+    { title:'Counter-argument', phrases:['"I take your point, but I\'d argue…"','"That\'s true in some cases, but not universally because…"','"The counter-argument to that would be…"','"Even if we accept that…, it doesn\'t follow that…"'] },
+    { title:'Precision', phrases:['"To be more precise…"','"What I mean specifically is…"','"The distinction I\'m drawing is between… and…"','"That\'s not quite what I\'m claiming — I\'m arguing that…"'] },
+    { title:'Building on others', phrases:['"Following on from what you said…"','"Your point raises the question of…"','"That argument is strengthened if we consider…"','"I\'d develop that by suggesting…"'] },
+  ],
+  5:[
+    { title:'Framing', phrases:['"Let me be precise about what I\'m and am not claiming."','"The real question underneath this is…"','"What this turns on is…"'] },
+    { title:'High-precision disagreement', phrases:['"I\'d dispute the premise, not the conclusion."','"We might be agreeing on the evidence but disagreeing on what it implies."','"That\'s a valid inference, but not the only one."'] },
+    { title:'Discussion management', phrases:['"We might be missing a more fundamental question here."','"Before we move on — has that point been answered?"','"I want to bring us back to the original question…"'] },
+    { title:'Closing precisely', phrases:['"What I\'ve been trying to establish is not X but Y."','"The disagreement between us is narrower than it appears."','"I\'ll leave you with the question rather than the answer."'] },
+  ]
+};
+
+const ALL_PROMPTS = [
+  { reg:'opinion', pc:'var(--accent1)', text:'Is it better to be honest and unkind, or kind and dishonest?', follow:'Give an example from your own life. Then ask your partner for theirs.' },
+  { reg:'opinion', pc:'var(--accent1)', text:'What is one thing you believe now that you didn\'t believe five years ago?', follow:'Why did you change? What changed it?' },
+  { reg:'opinion', pc:'var(--accent1)', text:'Is it possible to have an opinion about something you\'ve never experienced?', follow:'Your partner disagrees with you. Respond to their argument, not their conclusion.' },
+  { reg:'opinion', pc:'var(--accent1)', text:'Should people be allowed to say things that others find offensive?', follow:'Where exactly would you draw the line? Has your partner drawn it in the same place?' },
+  { reg:'opinion', pc:'var(--accent1)', text:'Is it more important to be right or to be believed?', follow:'Think of a situation where the two are in tension.' },
+  { reg:'academic', pc:'var(--accent2)', text:'Does economic growth always improve quality of life?', follow:'Cite one piece of evidence. Ask your partner to challenge it.' },
+  { reg:'academic', pc:'var(--accent2)', text:'To what extent is language a barrier to thought?', follow:'Can you think of an idea you can\'t express in English but can in another language?' },
+  { reg:'academic', pc:'var(--accent2)', text:'Is there a difference between being educated and being intelligent?', follow:'Define both terms before you argue. Do you and your partner define them the same way?' },
+  { reg:'academic', pc:'var(--accent2)', text:'Can a work of art have a meaning its creator didn\'t intend?', follow:'Argue both sides before deciding which you actually believe.' },
+  { reg:'academic', pc:'var(--accent2)', text:'What would a world without national borders look like?', follow:'Identify one benefit and one problem. Which outweighs the other?' },
+  { reg:'social', pc:'var(--accent3)', text:'What is the most important thing your parents taught you — without saying it?', follow:'Explain to your partner how you know it was taught, if it was never said.' },
+  { reg:'social', pc:'var(--accent3)', text:'Is there something you\'ve changed your mind about recently?', follow:'What made you change it? Was it new information or a different feeling?' },
+  { reg:'social', pc:'var(--accent3)', text:'What\'s a question you\'ve never been asked but wish someone would ask you?', follow:'Now answer it.' },
+  { reg:'social', pc:'var(--accent3)', text:'Describe a moment when you felt completely understood by another person.', follow:'What made it feel that way? Was it what they said or what they didn\'t say?' },
+  { reg:'social', pc:'var(--accent3)', text:'What is something you do very differently from the people around you?', follow:'Is that difference something you chose, or something you discovered?' },
+  { reg:'ethical', pc:'var(--accent4)', text:'Is it ever right to break a rule because you believe the rule is wrong?', follow:'Name a rule that exists that you think is wrong. What would breaking it cost?' },
+  { reg:'ethical', pc:'var(--accent4)', text:'Do wealthy people have more responsibility to help others — or just more ability?', follow:'Is there a moral difference between responsibility and ability in this context?' },
+  { reg:'ethical', pc:'var(--accent4)', text:'If you could know the day you would die, would you want to know?', follow:'Would your answer change if it was close? If it was far away?' },
+  { reg:'ethical', pc:'var(--accent4)', text:'Is it ethical to eat meat?', follow:'Address the strongest argument on the side you disagree with.' },
+  { reg:'ethical', pc:'var(--accent4)', text:'Should people be rewarded for luck as well as effort?', follow:'Think of an example where luck and effort are impossible to separate.' },
+];
+
+const ACTIVITIES = {
+  1:[
+    { type:'Vocabulary', title:'Word of the Day', body:'Learn one new English word. Use it in three sentences before the end of the day.', tags:['5 min','Solo'],
+      modal:'<ol><li>Choose a word you don\'t know but have seen before.</li><li>Look up the meaning and one example sentence.</li><li>Say three sentences using the word out loud.</li><li>Try to use it in a real conversation today.</li></ol><p><strong>Note:</strong> The word only belongs to you once you\'ve used it in speech, not just in your head.</p>' },
+    { type:'Fluency', title:'60-Second Talk', body:'Choose a topic. Speak about it for 60 seconds without stopping. Time yourself.', tags:['1 min','Solo'],
+      modal:'<ol><li>Choose any topic you know something about.</li><li>Set a timer for 60 seconds.</li><li>Speak. Don\'t stop, even if you make mistakes.</li><li>When the timer ends, ask yourself: did I stop? Did I run out of things to say?</li></ol><p><strong>Note:</strong> The goal is not to be perfect. The goal is to not stop.</p>' }
+  ],
+  2:[
+    { type:'Pronunciation', title:'Record & Compare', body:'Record yourself reading a paragraph aloud. Listen back. Repeat. Compare.', tags:['10 min','Solo'],
+      modal:'<ol><li>Choose a short paragraph from any text.</li><li>Record yourself reading it aloud on your phone.</li><li>Listen back. Note two things: one that sounds good, one that doesn\'t.</li><li>Record it again. Compare the two recordings.</li></ol><p><strong>Note:</strong> Most people hate listening to themselves. Do it anyway. It\'s the fastest way to improve.</p>' },
+    { type:'Interaction', title:'Ask Five Questions', body:'Have a conversation where your only job is to ask follow-up questions for 3 minutes.', tags:['3 min','Pair'],
+      modal:'<ol><li>Sit with a partner.</li><li>Your partner speaks about anything for 3 minutes.</li><li>Your only job is to ask follow-up questions. No statements allowed.</li><li>Switch roles.</li></ol><p><strong>Debrief:</strong> Which questions actually moved the conversation forward? Which were just filler?</p>' }
+  ],
+  3:[
+    { type:'Fluency', title:'Topic Roulette', body:'A topic is chosen at random. Speak about it for 2 minutes without preparation.', tags:['2 min','Solo or group'],
+      modal:'<ol><li>Write 10 topics on slips of paper. Mix them up.</li><li>Draw one. You have 10 seconds to think.</li><li>Speak for 2 minutes. No stopping.</li><li>Debrief: where did your language fail your ideas? Where did it serve them?</li></ol><p><strong>Note:</strong> The point is not to be brilliant. The point is to keep going under pressure.</p>' },
+    { type:'Discussion', title:'Timed Disagreement', body:'Disagree with your partner for 3 minutes. You must use a different argument each time they respond.', tags:['6 min','Pair'],
+      modal:'<ol><li>Choose a topic with a clear position (e.g. "School uniform should be compulsory").</li><li>One person argues for. One argues against.</li><li>Rule: every time your partner responds, your next argument must be different from your last one.</li><li>Run for 3 minutes. Switch sides. Run for 3 more.</li></ol><p><strong>Debrief:</strong> Which side was easier to argue? Does that tell you something about your own position?</p>' },
+    { type:'Repair', title:'Forbidden Words', body:'Speak about a topic for 2 minutes. Three words are forbidden — find alternatives.', tags:['2 min','Solo or pair'],
+      modal:'<ol><li>Choose a topic.</li><li>Choose 3 common words related to it and ban them.</li><li>Speak for 2 minutes without using the forbidden words.</li><li>Every time you nearly say one, you must paraphrase instead.</li></ol><p><strong>Note:</strong> Paraphrase is not a failure — it is a skill. This exercise makes it automatic.</p>' }
+  ],
+  4:[
+    { type:'Academic', title:'The Socratic Hot Seat', body:'One person states a position. The group asks only questions — no statements — for 5 minutes.', tags:['8 min','Group'],
+      modal:'<ol><li>One person states a clear academic position in 1–2 sentences.</li><li>The group asks questions only — no counter-arguments, no statements.</li><li>The speaker must answer every question with a direct response.</li><li>After 5 minutes: which question was hardest to answer? Why?</li></ol><p><strong>Note:</strong> Questions that expose a weak premise are more powerful than direct counter-arguments.</p>' },
+    { type:'Register', title:'Same Topic, Two Registers', body:'Explain the same idea twice: once informally to a peer, once formally to an examiner. Note every change.', tags:['6 min','Pair or solo'],
+      modal:'<ol><li>Choose an academic topic you know something about.</li><li>Explain it informally — as if to a classmate who hasn\'t studied it.</li><li>Explain the same content formally — as if to an examiner or professor.</li><li>List every change you made: vocabulary, sentence length, hedging, tone.</li></ol><p><strong>Debrief:</strong> Was the formal version more precise — or just more formal? Are those the same thing?</p>' },
+    { type:'Precision', title:'Exact Disagreement', body:'Listen to your partner\'s argument. Identify exactly one thing you disagree with — and only one.', tags:['5 min','Pair'],
+      modal:'<ol><li>Your partner states a 2-minute argument on any topic.</li><li>You must identify exactly one premise, inference, or conclusion you disagree with.</li><li>State it precisely: "I disagree specifically with [X], because…"</li><li>You cannot disagree with the whole argument. You must locate the exact point of divergence.</li></ol><p><strong>Note:</strong> Precise disagreement is a higher skill than general opposition. It requires that you have actually understood the argument.</p>' }
+  ],
+  5:[
+    { type:'Improvisation', title:'The Expert Interview', body:'You are an expert in a field you\'ve just been assigned. Answer questions convincingly for 5 minutes.', tags:['5 min','Pair or group'],
+      modal:'<ol><li>Receive a field at random (e.g. "18th-century European trade routes").</li><li>30 seconds to think. Then you are interviewed as an expert for 5 minutes.</li><li>Use hedging, precision, and argument structure to maintain credibility.</li><li>Debrief: what did you actually know? What did you construct in real time?</li></ol><p><strong>Note:</strong> At this level, the skill is not knowledge — it is the ability to think out loud with authority and appropriate qualification.</p>' },
+    { type:'Discussion', title:'Devil\'s Advocate', body:'Argue as convincingly as possible for a position you believe is wrong. Then switch and argue against it.', tags:['10 min','Group'],
+      modal:'<ol><li>Choose a contested position you personally disagree with.</li><li>Argue for it, as compellingly as possible, for 4 minutes.</li><li>Switch. Argue against it for 4 minutes.</li><li>Debrief: which version was more convincing? What does that tell you about the argument — and about yourself?</li></ol><p><strong>Note:</strong> The ability to argue both sides is not intellectual dishonesty — it is intellectual rigour.</p>' },
+    { type:'Integration', title:'The Silent Moderator', body:'Moderate a discussion for 8 minutes using only questions — no statements, no opinions. Shape the discussion without appearing to direct it.', tags:['12 min','Group'],
+      modal:'<ol><li>Take the role of moderator in a group discussion on any contested topic.</li><li>Rule: you may only speak in questions. No statements, no opinions, no summaries.</li><li>Your job: advance the discussion, surface disagreement, and prevent repetition — without anyone noticing you are doing any of these things.</li><li>After 8 minutes: the group identifies which questions were most productive, and why.</li></ol><p><strong>Note:</strong> The most powerful form of discourse management is invisible. This exercise makes that visible — so that you can then make it invisible again.</p>' }
+  ]
+};
+
+// Icons
+const ICONS = {
+  vol:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54,8.46a5,5,0,0,1,0,7.07"/><path d="M19.07,4.93a10,10,0,0,1,0,14.14"/></svg>`,
+  wave:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0 0 2-4 5-4s5 8 8 8 5-4 5-4"/></svg>`,
+  vocab:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  grammar:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4,7 4,4 20,4 20,7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`,
+  turns:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="17,1 21,5 17,9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7,23 3,19 7,15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+  register:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+  discuss:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/></svg>`,
+  monitor:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`
+};
+
+const SKILL_KEYS = ['pronunciation','fluency','vocabulary','grammar','turntaking','register','discussion','monitoring'];
+const SKILL_COLOURS = ['accent1','accent2','accent3','accent4','accent5','accent1','accent2','accent3'];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentStage = 1, currentSkill = 'pronunciation', currentRubric = 's3';
+const checkState = {};
+let promptFilter = 'all', currentPrompts = [...ALL_PROMPTS];
+
+// ═══════════════════════════════════════════
+// STAGE SWITCH
+// ═══════════════════════════════════════════
+function setStage(n) {
+  currentStage = n;
+  document.querySelectorAll('.stage-btn').forEach(b => b.classList.toggle('active', +b.dataset.s === n));
+  const d = HERO_DATA[n];
+  document.getElementById('heroEyebrow').textContent = d.eyebrow;
+  document.getElementById('heroSub').textContent = d.sub;
+  document.getElementById('startQuote').textContent = d.quote;
+  renderFramework();
+  renderSkillPanel(currentSkill);
+  renderChecklists();
+  renderPhrases();
+  renderActivities();
+}
+
+// ═══════════════════════════════════════════
+// FRAMEWORK
+// ═══════════════════════════════════════════
+function renderFramework() {
+  let html = '';
+  FRAMEWORK.forEach((f, i) => {
+    const tags = f.tags.map(t => `<span class="skill-tag">${t}</span>`).join('');
+    html += `<div class="stage-item">
+      <div class="stage-card ${f.sClass}" id="sc${i}" onclick="toggleCard(${i})">
+        <div class="stage-header">
+          <span class="stage-num">${f.num}</span>
+          <span class="stage-badge">${f.badge}</span>
+        </div>
+        <div class="stage-title-el">${f.name}</div>
+        <div class="stage-meta">${f.meta}</div>
+        <div class="stage-desc">${f.descs[currentStage]}</div>
+        <div class="stage-tags">${tags}</div>
+        <div class="stage-expand">
+          <div class="expand-item"><h4>Focus</h4><p>${f.focus[currentStage]}</p></div>
+          <div class="expand-item"><h4>Success looks like</h4><p>${f.success[currentStage]}</p></div>
+          <div class="expand-item"><h4>Challenge</h4><p>${f.challenge[currentStage]}</p></div>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('stageCardList').innerHTML = html;
+}
+
+function toggleCard(i) {
+  const card = document.getElementById('sc' + i);
+  const node = document.getElementById('sn' + i);
+  const isActive = card.classList.contains('active');
+  card.classList.toggle('active', !isActive);
+  node && node.classList.toggle('lit', !isActive);
+}
+
+// ═══════════════════════════════════════════
+// SKILLS
+// ═══════════════════════════════════════════
+function renderSkillPanel(key) {
+  currentSkill = key;
+  const data = SKILLS[key];
+  const si = currentStage - 1;
+  const colIdx = SKILL_KEYS.indexOf(key);
+  const colVar = `var(--${SKILL_COLOURS[colIdx]})`;
+  let html = `<div class="skill-card-grid">`;
+  data.cards.forEach(card => {
+    const dots = [1,2,3,4,5].map(d => `<div class="prog-dot${d<=currentStage?' on':''}"></div>`).join('');
+    html += `<div class="skill-card" style="--sc-card:${colVar}">
+      ${ICONS[data.icon]||''}
+      <div class="skill-card-stage" style="color:${colVar}">Stage ${currentStage} · ${data.label}</div>
+      <h3>${card.title}</h3>
+      <p>${card.bodies[si]}</p>
+      <div class="skill-progression">${dots}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  const container = document.getElementById('skillPanels');
+  let existing = document.getElementById('sp-' + key);
+  if (!existing) {
+    const div = document.createElement('div');
+    div.className = 'skill-panel'; div.id = 'sp-' + key;
+    container.appendChild(div); existing = div;
+  }
+  existing.innerHTML = html;
+  container.querySelectorAll('.skill-panel').forEach(p => p.classList.remove('active'));
+  existing.classList.add('active');
+}
+
+function switchSkill(key, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSkillPanel(key);
+}
+
+// ═══════════════════════════════════════════
+// PHONEMES
+// ═══════════════════════════════════════════
+let phonemeFilter = 'all';
+function filterPhonemes(f, btn) {
+  phonemeFilter = f;
+  document.querySelectorAll('.ph-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPhonemes();
+}
+function renderPhonemes() {
+  const groups = phonemeFilter === 'all' ? PHONEMES : PHONEMES.filter(g => g.category === phonemeFilter);
+  document.getElementById('phonemeGrid').innerHTML = groups.map(g => `
+    <div class="phoneme-group">
+      <div class="phoneme-group-title">${g.group}</div>
+      <div class="phoneme-list">${g.sounds.map(s => `
+        <div class="phoneme-row">
+          <span class="phoneme-symbol">${s.ipa}</span>
+          <span class="phoneme-examples">${s.ex}<br><span class="phoneme-note">${s.note}</span></span>
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// CHECKLISTS
+// ═══════════════════════════════════════════
+function renderChecklists() {
+  const lists = CHECKLISTS[currentStage];
+  let html = '';
+  lists.forEach((cl, ci) => {
+    const total = cl.items.length;
+    const done = cl.items.filter((_,ii) => checkState[`${currentStage}-${ci}-${ii}`]).length;
+    const items = cl.items.map((item, ii) => {
+      const isDone = !!checkState[`${currentStage}-${ci}-${ii}`];
+      return `<div class="checklist-item${isDone?' checked':''}" onclick="toggleCheck(this,${currentStage},${ci},${ii})">
+        <div class="check-box">✓</div><div class="check-text">${item}</div>
+      </div>`;
+    }).join('');
+    const pct = Math.round((done/total)*100);
+    html += `<div class="checklist-card">
+      <h3>${cl.title}</h3><div class="checklist-subtitle">${cl.sub}</div>
+      ${items}
+      <div class="checklist-progress">
+        <div class="progress-bar"><div class="progress-fill" id="pf-${ci}" style="width:${pct}%"></div></div>
+        <div class="progress-label" id="pl-${ci}">${done} / ${total}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('checklistGrid').innerHTML = html;
+}
+
+function toggleCheck(el, stage, ci, ii) {
+  const key = `${stage}-${ci}-${ii}`;
+  checkState[key] = el.classList.toggle('checked');
+  const lists = CHECKLISTS[stage];
+  const total = lists[ci].items.length;
+  const done = lists[ci].items.filter((_,x) => checkState[`${stage}-${ci}-${x}`]).length;
+  const pf = document.getElementById('pf-'+ci), pl = document.getElementById('pl-'+ci);
+  if (pf) pf.style.width = Math.round((done/total)*100)+'%';
+  if (pl) pl.textContent = `${done} / ${total}`;
+}
+
+// ═══════════════════════════════════════════
+// RUBRIC
+// ═══════════════════════════════════════════
+function selectRubric(key, btn) {
+  document.querySelectorAll('.rubric-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('rubricBody').innerHTML = RUBRICS[key]
+    .map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// PHRASES
+// ═══════════════════════════════════════════
+function renderPhrases() {
+  document.getElementById('phrasesGrid').innerHTML = PHRASES[currentStage].map(g => `
+    <div class="phrase-group">
+      <h3>${g.title}</h3>
+      ${g.phrases.map(p => `<div class="phrase-item" onclick="copyPhrase(this,'${p.replace(/'/g,"\\'")}')">
+        <div class="phrase-text">${p}</div><div class="phrase-copy">copy</div>
+      </div>`).join('')}
+    </div>`).join('');
+}
+
+function copyPhrase(el, text) {
+  const clean = text.replace(/^"|"$/g,'');
+  navigator.clipboard.writeText(clean).then(() => {
+    el.classList.add('copied');
+    el.querySelector('.phrase-copy').textContent = '✓';
+    showToast('Copied');
+    setTimeout(()=>{ el.classList.remove('copied'); el.querySelector('.phrase-copy').textContent='copy'; }, 2000);
+  });
+}
+
+// ═══════════════════════════════════════════
+// PROMPTS
+// ═══════════════════════════════════════════
+function filterPrompts(f, btn) {
+  promptFilter = f;
+  document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentPrompts = f === 'all' ? [...ALL_PROMPTS] : ALL_PROMPTS.filter(p => p.reg === f);
+  renderPrompts();
+}
+
+function shufflePrompts() {
+  currentPrompts = currentPrompts.sort(() => Math.random() - 0.5);
+  renderPrompts();
+}
+
+function renderPrompts() {
+  document.getElementById('promptGrid').innerHTML = currentPrompts.slice(0,6).map(p => `
+    <div class="prompt-card" style="--pc:${p.pc}">
+      <div class="prompt-register">${p.reg}</div>
+      <div class="prompt-text">${p.text}</div>
+      <div class="prompt-follow"><strong>Follow-up</strong>${p.follow}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// ACTIVITIES
+// ═══════════════════════════════════════════
+function renderActivities() {
+  document.getElementById('activitiesGrid').innerHTML = ACTIVITIES[currentStage].map((a,i) => `
+    <div class="activity-card" onclick="openModal(${currentStage},${i})">
+      <div class="activity-type">${a.type}</div>
+      <h3>${a.title}</h3>
+      <p>${a.body}</p>
+      <div class="activity-meta">${a.tags.map(t=>`<span class="activity-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function openModal(stage, idx) {
+  const a = ACTIVITIES[stage][idx];
+  document.getElementById('modalInner').innerHTML = `
+    <div class="modal-eyebrow">${a.type}</div>
+    <h2>${a.title}</h2>
+    <div class="modal-body">${a.modal}</div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay'))
+    document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════
+let timerDuration=120, timerRemaining=120, timerInterval=null, timerRunning=false;
+const CIRCUM = 2*Math.PI*44;
+
+function setTimer(s, btn) {
+  if (timerRunning) return;
+  document.querySelectorAll('.t-preset').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  timerDuration=s; timerRemaining=s;
+  updateTimerDisplay(); updateArc(1);
+}
+function timerToggle() {
+  if (timerRunning) {
+    clearInterval(timerInterval); timerRunning=false;
+    document.getElementById('timerStartBtn').textContent='Resume';
+    document.getElementById('timerLbl').textContent='Paused';
+  } else {
+    if (timerRemaining<=0){ timerReset(); return; }
+    timerRunning=true;
+    document.getElementById('timerStartBtn').textContent='Pause';
+    document.getElementById('timerLbl').textContent='Running';
+    timerInterval=setInterval(()=>{
+      timerRemaining--;
+      updateTimerDisplay(); updateArc(timerRemaining/timerDuration);
+      if (timerRemaining<=0){
+        clearInterval(timerInterval); timerRunning=false;
+        document.getElementById('timerStartBtn').textContent='Start';
+        document.getElementById('timerLbl').textContent='Done';
+      }
+    },1000);
+  }
+}
+function timerReset() {
+  clearInterval(timerInterval); timerRunning=false;
+  timerRemaining=timerDuration;
+  updateTimerDisplay(); updateArc(1);
+  document.getElementById('timerStartBtn').textContent='Start';
+  document.getElementById('timerLbl').textContent='Ready';
+}
+function updateTimerDisplay() {
+  const m=Math.floor(timerRemaining/60), s=timerRemaining%60;
+  document.getElementById('timerDisp').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function updateArc(ratio) {
+  document.getElementById('arcProg').style.strokeDashoffset = CIRCUM*(1-ratio);
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// ═══════════════════════════════════════════
+// CANVAS STARS
+// ═══════════════════════════════════════════
+(function(){
+  const c=document.getElementById('canvas-bg'), ctx=c.getContext('2d');
+  let stars=[];
+  function resize(){ c.width=innerWidth; c.height=innerHeight; stars=Array.from({length:Math.floor(c.width*c.height/6000)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.1+0.1,a:Math.random(),sp:0.002+Math.random()*0.003,ph:Math.random()*Math.PI*2})); }
+  function draw(t){ ctx.clearRect(0,0,c.width,c.height); stars.forEach(s=>{ const a=s.a*(0.4+0.6*Math.sin(t*0.001*(s.sp*500)+s.ph)); ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle=`rgba(200,210,230,${a})`; ctx.fill(); }); requestAnimationFrame(draw); }
+  window.addEventListener('resize',resize); resize(); requestAnimationFrame(draw);
+})();
+
+// ═══════════════════════════════════════════
+// REVEAL
+// ═══════════════════════════════════════════
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target); } }),{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+setStage(1);
+renderPhonemes();
+renderPrompts();
+selectRubric('s3', document.querySelector('.rubric-btn.active'));
+updateTimerDisplay();
+updateArc(1);
+</script>
+</body>
+</html>
